@@ -1,0 +1,1382 @@
+/* ============================================================================
+   FORMULARIO DE EVALUACIÓN DE SOSTENIBILIDAD - HOJA DE ESTILOS
+   ============================================================================ */
+
+/* 
+ * RESET UNIVERSAL
+ * Elimina estilos por defecto del navegador para tener control total
+ */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 
+ * VARIABLES CSS PERSONALIZADAS
+ * Centralizan todos los valores de diseño para facilitar cambios
+ */
+:root {
+    /* ===== COLORES PRINCIPALES ===== */
+    --color-primario: #16a085;          /* Verde azulado - color principal */
+    --color-primario-oscuro: #138f77;   /* Verde azulado oscuro - hover */
+    --color-primario-claro: #1abc9c;    /* Verde azulado claro - acentos */
+    --color-secundario: #34495e;        /* Azul grisáceo - elementos secundarios */
+    --color-acento: #e67e22;            /* Naranja - llamadas de atención */
+    
+    /* ===== COLORES DE ESTADO ===== */
+    --color-exito: #27ae60;             /* Verde - éxito, validación correcta */
+    --color-error: #c0392b;             /* Rojo - errores, advertencias */
+    --color-info: #2980b9;              /* Azul - información */
+    
+    /* ===== COLORES NEUTROS ===== */
+    --color-texto: #2c3e50;             /* Gris oscuro - texto principal */
+    --color-texto-claro: #7f8c8d;       /* Gris medio - texto secundario */
+    --color-fondo: #f8f9fa;             /* Gris muy claro - fondo general */
+    --color-blanco: #ffffff;            /* Blanco puro */
+    --color-borde: #dfe6e9;             /* Gris claro - bordes */
+    
+    /* ===== TIPOGRAFÍA ===== */
+    --fuente-principal: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --fuente-titulos: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --tamano-base: 16px;
+    --interlineado: 1.7;
+    
+    /* ===== ESPACIADO ===== */
+    --espacio-1: 0.5rem;    /* 8px */
+    --espacio-2: 1rem;      /* 16px */
+    --espacio-3: 1.5rem;    /* 24px */
+    --espacio-4: 2rem;      /* 32px */
+    --espacio-5: 2.5rem;    /* 40px */
+    --espacio-6: 3rem;      /* 48px */
+    
+    /* ===== BORDES Y SOMBRAS ===== */
+    --radio-pequeno: 6px;
+    --radio-medio: 10px;
+    --radio-grande: 15px;
+    --sombra-suave: 0 2px 8px rgba(0, 0, 0, 0.08);
+    --sombra-media: 0 4px 12px rgba(0, 0, 0, 0.12);
+    --sombra-fuerte: 0 8px 24px rgba(0, 0, 0, 0.16);
+    
+    /* ===== TRANSICIONES ===== */
+    --transicion-rapida: 0.2s ease;
+    --transicion-normal: 0.3s ease;
+    --transicion-lenta: 0.5s ease;
+}
+
+/* ============================================================================
+   ESTILOS GENERALES
+   ============================================================================ */
+
+/* 
+ * CONFIGURACIÓN DEL BODY
+ * Define la apariencia base de toda la página
+ */
+body {
+    font-family: var(--fuente-principal);
+    font-size: var(--tamano-base);
+    line-height: var(--interlineado);
+    color: var(--color-texto);
+    background: linear-gradient(to bottom right, #16a085, #1abc9c, #48c9b0);
+    background-attachment: fixed;
+    min-height: 100vh;
+    padding: var(--espacio-3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 
+ * CONTENEDOR PRINCIPAL
+ * Tarjeta que contiene todo el formulario
+ */
+.container {
+    width: 100%;
+    max-width: 900px;
+    background: var(--color-blanco);
+    border-radius: var(--radio-grande);
+    box-shadow: var(--sombra-fuerte);
+    overflow: hidden;
+    animation: aparecer 0.6s ease;
+}
+
+/* Animación de aparición del contenedor */
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================================================
+   CABECERA
+   ============================================================================ */
+
+/* 
+ * ESTILOS DEL HEADER
+ * Sección superior con título e instrucciones
+ */
+.header {
+    background: linear-gradient(135deg, var(--color-primario), var(--color-primario-claro));
+    padding: var(--espacio-5) var(--espacio-4);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Efecto decorativo de fondo */
+.header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 400px;
+    height: 400px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+}
+
+.header::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -5%;
+    width: 300px;
+    height: 300px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 50%;
+}
+
+/* Título principal */
+.header h1 {
+    font-family: var(--fuente-titulos);
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: var(--color-blanco);
+    margin-bottom: var(--espacio-2);
+    position: relative;
+    z-index: 1;
+    letter-spacing: -0.5px;
+}
+
+/* Subtítulo descriptivo */
+.subtitle {
+    font-size: 1.05rem;
+    color: rgba(255, 255, 255, 0.95);
+    font-weight: 300;
+    position: relative;
+    z-index: 1;
+}
+
+/* Asterisco para campos requeridos */
+.requerido {
+    color: var(--color-acento);
+    font-weight: 700;
+    font-size: 1.1em;
+}
+
+/* ============================================================================
+   CONTENIDO PRINCIPAL
+   ============================================================================ */
+
+/* 
+ * ÁREA PRINCIPAL DEL FORMULARIO
+ */
+.main-content {
+    padding: var(--espacio-5) var(--espacio-4);
+}
+
+/* ============================================================================
+   SECCIONES DEL FORMULARIO
+   ============================================================================ */
+
+/* 
+ * CONTENEDOR DE CADA SECCIÓN
+ * Agrupa campos relacionados por tema
+ */
+.form-section {
+    margin-bottom: var(--espacio-5);
+    padding: var(--espacio-4);
+    background: var(--color-fondo);
+    border-radius: var(--radio-medio);
+    border-left: 4px solid var(--color-primario);
+    transition: var(--transicion-normal);
+}
+
+/* Efecto hover en secciones */
+.form-section:hover {
+    box-shadow: var(--sombra-media);
+    transform: translateX(5px);
+}
+
+/* Última sección sin margen inferior */
+.form-section:last-of-type {
+    margin-bottom: 0;
+}
+
+/* 
+ * TÍTULOS DE SECCIÓN
+ */
+.section-title {
+    font-family: var(--fuente-titulos);
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--color-primario);
+    margin-bottom: var(--espacio-3);
+    display: flex;
+    align-items: center;
+    gap: var(--espacio-2);
+}
+
+/* Línea decorativa después del título */
+.section-title::after {
+    content: '';
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(to right, var(--color-primario), transparent);
+}
+
+/* ============================================================================
+   GRUPOS DE CAMPOS
+   ============================================================================ */
+
+/* 
+ * CONTENEDOR DE CADA CAMPO
+ * Agrupa label + input + texto de ayuda
+ */
+.form-group {
+    margin-bottom: var(--espacio-3);
+    position: relative;
+}
+
+/* 
+ * ETIQUETAS DE LOS CAMPOS
+ */
+.form-label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--color-secundario);
+    margin-bottom: var(--espacio-1);
+    transition: var(--transicion-rapida);
+}
+
+/* 
+ * INPUTS, SELECTS Y TEXTAREAS
+ */
+.form-input {
+    width: 100%;
+    padding: var(--espacio-2) var(--espacio-3);
+    font-family: var(--fuente-principal);
+    font-size: 1rem;
+    color: var(--color-texto);
+    background: var(--color-blanco);
+    border: 2px solid var(--color-borde);
+    border-radius: var(--radio-pequeno);
+    transition: var(--transicion-normal);
+    outline: none;
+}
+
+/* Efecto al enfocar un campo */
+.form-input:focus {
+    border-color: var(--color-primario);
+    box-shadow: 0 0 0 4px rgba(22, 160, 133, 0.1);
+    transform: translateY(-2px);
+}
+
+/* Estado hover de inputs */
+.form-input:hover {
+    border-color: var(--color-primario-claro);
+}
+
+/* Placeholder de inputs */
+.form-input::placeholder {
+    color: var(--color-texto-claro);
+    opacity: 0.6;
+}
+
+/* 
+ * ESTADOS DE VALIDACIÓN
+ */
+
+/* Campo con error */
+.form-input.error {
+    border-color: var(--color-error);
+    background: rgba(192, 57, 43, 0.05);
+}
+
+.form-input.error:focus {
+    box-shadow: 0 0 0 4px rgba(192, 57, 43, 0.1);
+}
+
+/* Campo válido */
+.form-input.success {
+    border-color: var(--color-exito);
+    background: rgba(39, 174, 96, 0.05);
+}
+
+.form-input.success:focus {
+    box-shadow: 0 0 0 4px rgba(39, 174, 96, 0.1);
+}
+
+/* Icono de validación en campos */
+.form-input.success::after,
+.form-input.error::after {
+    position: absolute;
+    right: var(--espacio-2);
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.2rem;
+}
+
+/* 
+ * TEXTO DE AYUDA
+ */
+.form-help {
+    display: block;
+    margin-top: var(--espacio-1);
+    font-size: 0.85rem;
+    color: var(--color-texto-claro);
+    font-style: italic;
+}
+
+/* ============================================================================
+   RADIO BUTTONS Y CHECKBOXES
+   ============================================================================ */
+
+/* 
+ * CONTENEDOR DE RADIO BUTTONS
+ */
+.radio-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-3);
+    margin-top: var(--espacio-2);
+}
+
+/* Opción individual de radio */
+.radio-option {
+    display: flex;
+    align-items: center;
+    gap: var(--espacio-1);
+    cursor: pointer;
+    padding: var(--espacio-2);
+    background: var(--color-blanco);
+    border: 2px solid var(--color-borde);
+    border-radius: var(--radio-pequeno);
+    transition: var(--transicion-normal);
+    flex: 1;
+    min-width: 150px;
+}
+
+/* Efecto hover en opciones de radio */
+.radio-option:hover {
+    border-color: var(--color-primario);
+    background: rgba(22, 160, 133, 0.05);
+    transform: translateY(-2px);
+    box-shadow: var(--sombra-suave);
+}
+
+/* Input de radio personalizado */
+.radio-option input[type="radio"] {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--color-primario);
+    cursor: pointer;
+}
+
+/* Label del radio */
+.radio-option label {
+    cursor: pointer;
+    flex: 1;
+    margin: 0;
+    font-weight: 500;
+    color: var(--color-texto);
+}
+
+/* Opción seleccionada */
+.radio-option:has(input:checked) {
+    border-color: var(--color-primario);
+    background: rgba(22, 160, 133, 0.1);
+    box-shadow: var(--sombra-suave);
+}
+
+/* 
+ * CONTENEDOR DE CHECKBOXES
+ */
+.checkbox-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--espacio-2);
+    margin-top: var(--espacio-2);
+}
+
+/* Opción individual de checkbox */
+.checkbox-option {
+    display: flex;
+    align-items: center;
+    gap: var(--espacio-1);
+    cursor: pointer;
+    padding: var(--espacio-2);
+    background: var(--color-blanco);
+    border: 2px solid var(--color-borde);
+    border-radius: var(--radio-pequeno);
+    transition: var(--transicion-normal);
+}
+
+/* Efecto hover en checkboxes */
+.checkbox-option:hover {
+    border-color: var(--color-primario-claro);
+    background: rgba(22, 160, 133, 0.05);
+    box-shadow: var(--sombra-suave);
+}
+
+/* Input de checkbox personalizado */
+.checkbox-option input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--color-primario);
+    cursor: pointer;
+}
+
+/* Label del checkbox */
+.checkbox-option label {
+    cursor: pointer;
+    flex: 1;
+    margin: 0;
+    font-weight: 400;
+    color: var(--color-texto);
+}
+
+/* Checkbox seleccionado */
+.checkbox-option:has(input:checked) {
+    border-color: var(--color-primario);
+    background: rgba(22, 160, 133, 0.1);
+}
+
+/* ============================================================================
+   MENSAJES DE ERROR
+   ============================================================================ */
+
+/* 
+ * CONTENEDOR DE MENSAJES DE ERROR
+ */
+.error-container {
+    display: none;
+    padding: var(--espacio-3);
+    margin: var(--espacio-4) 0;
+    background: rgba(192, 57, 43, 0.1);
+    border-left: 4px solid var(--color-error);
+    border-radius: var(--radio-pequeno);
+    color: var(--color-error);
+    font-weight: 500;
+    animation: deslizar-abajo 0.3s ease;
+}
+
+/* Mensaje de error visible */
+.error-container.show {
+    display: block;
+}
+
+/* Animación de aparición de errores */
+@keyframes deslizar-abajo {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================================================
+   BOTONES
+   ============================================================================ */
+
+/* 
+ * CONTENEDOR DE BOTONES
+ */
+.form-buttons {
+    display: flex;
+    gap: var(--espacio-3);
+    margin-top: var(--espacio-5);
+    padding-top: var(--espacio-4);
+    border-top: 2px solid var(--color-borde);
+}
+
+/* 
+ * ESTILOS BASE DE BOTONES
+ */
+.btn {
+    flex: 1;
+    padding: var(--espacio-3) var(--espacio-4);
+    font-family: var(--fuente-principal);
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: center;
+    border: none;
+    border-radius: var(--radio-medio);
+    cursor: pointer;
+    transition: var(--transicion-normal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--espacio-1);
+    box-shadow: var(--sombra-suave);
+}
+
+/* Efecto hover general en botones */
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--sombra-media);
+}
+
+/* Efecto activo (al hacer clic) */
+.btn:active {
+    transform: translateY(-1px);
+    box-shadow: var(--sombra-suave);
+}
+
+/* Icono dentro del botón */
+.btn-icon {
+    font-size: 1.2em;
+}
+
+/* 
+ * BOTÓN PRINCIPAL
+ */
+.btn-primary {
+    background: linear-gradient(135deg, var(--color-primario), var(--color-primario-claro));
+    color: var(--color-blanco);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, var(--color-primario-oscuro), var(--color-primario));
+    box-shadow: 0 6px 20px rgba(22, 160, 133, 0.4);
+}
+
+/* 
+ * BOTÓN SECUNDARIO
+ */
+.btn-secondary {
+    background: var(--color-blanco);
+    color: var(--color-secundario);
+    border: 2px solid var(--color-secundario);
+}
+
+.btn-secondary:hover {
+    background: var(--color-secundario);
+    color: var(--color-blanco);
+    border-color: var(--color-secundario);
+}
+
+/* Botón deshabilitado */
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+/* ============================================================================
+   FOOTER
+   ============================================================================ */
+
+/* 
+ * PIE DE PÁGINA
+ */
+.footer {
+    background: var(--color-fondo);
+    padding: var(--espacio-3);
+    text-align: center;
+    color: var(--color-texto-claro);
+    font-size: 0.9rem;
+    border-top: 1px solid var(--color-borde);
+}
+
+/* ============================================================================
+   ANIMACIONES
+   ============================================================================ */
+
+/* 
+ * ANIMACIÓN SHAKE PARA ERRORES
+ */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+    20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+.shake {
+    animation: shake 0.5s ease;
+}
+
+/* ============================================================================
+   DISEÑO RESPONSIVE
+   ============================================================================ */
+
+/* 
+ * TABLETS Y DISPOSITIVOS MEDIANOS (max-width: 768px)
+ */
+@media (max-width: 768px) {
+    body {
+        padding: var(--espacio-2);
+    }
+    
+    .header h1 {
+        font-size: 1.75rem;
+    }
+    
+    .header {
+        padding: var(--espacio-4) var(--espacio-3);
+    }
+    
+    .main-content {
+        padding: var(--espacio-4) var(--espacio-3);
+    }
+    
+    .form-section {
+        padding: var(--espacio-3);
+    }
+    
+    .section-title {
+        font-size: 1.25rem;
+    }
+    
+    .form-buttons {
+        flex-direction: column;
+    }
+    
+    .btn {
+        width: 100%;
+    }
+    
+    .radio-group {
+        flex-direction: column;
+    }
+    
+    .radio-option {
+        min-width: 100%;
+    }
+    
+    .checkbox-group {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* 
+ * MÓVILES PEQUEÑOS (max-width: 480px)
+ */
+@media (max-width: 480px) {
+    :root {
+        --tamano-base: 15px;
+    }
+    
+    .header h1 {
+        font-size: 1.5rem;
+    }
+    
+    .subtitle {
+        font-size: 0.95rem;
+    }
+    
+    .form-section {
+        padding: var(--espacio-2);
+        margin-bottom: var(--espacio-3);
+    }
+    
+    .form-input {
+        padding: var(--espacio-2);
+    }
+    
+    .btn {
+        padding: var(--espacio-2) var(--espacio-3);
+    }
+}
+
+/* ============================================================================
+   ACCESIBILIDAD
+   ============================================================================ */
+
+/* 
+ * MEJORAS DE ACCESIBILIDAD
+ */
+
+/* Outline visible para navegación con teclado */
+.form-input:focus-visible,
+.btn:focus-visible,
+.radio-option:focus-within,
+.checkbox-option:focus-within {
+    outline: 3px solid var(--color-primario);
+    outline-offset: 2px;
+}
+
+/* Reducir movimiento para usuarios con preferencia */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ============================================================================
+   UTILIDADES
+   ============================================================================ */
+
+/* Ocultar elementos visualmente pero mantenerlos accesibles */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ============================================================================
+   ESTILOS PARA GESTIÓN DE DATOS - MENÚ DE CONFIGURACIÓN
+   ============================================================================ */
+
+/* 
+ * BOTÓN FLOTANTE DE CONFIGURACIÓN
+ * Botón que permanece fijo en la esquina inferior derecha
+ */
+.boton-configuracion {
+    position: fixed;
+    bottom: var(--espacio-4);
+    right: var(--espacio-4);
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--color-secundario), var(--color-primario));
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: var(--sombra-fuerte);
+    transition: var(--transicion-normal);
+    z-index: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.boton-configuracion:hover {
+    transform: rotate(90deg) scale(1.1);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+}
+
+.config-icono {
+    font-size: 1.8rem;
+}
+
+/* 
+ * OVERLAY DE FONDO OSCURO
+ * Capa semi-transparente detrás del menú
+ */
+.menu-configuracion-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(5px);
+    z-index: 998;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transicion-normal);
+}
+
+.menu-configuracion.activo ~ .menu-configuracion-overlay {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* 
+ * PANEL DEL MENÚ DE CONFIGURACIÓN
+ * Panel lateral que se desliza desde la derecha
+ */
+.menu-configuracion {
+    position: fixed;
+    top: 0;
+    right: -450px;
+    width: 100%;
+    max-width: 450px;
+    height: 100%;
+    background: var(--color-blanco);
+    box-shadow: -5px 0 20px rgba(0, 0, 0, 0.2);
+    z-index: 999;
+    transition: right 0.4s ease;
+    overflow-y: auto;
+}
+
+.menu-configuracion.activo {
+    right: 0;
+}
+
+/* Contenido del menú */
+.menu-configuracion-contenido {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* 
+ * ENCABEZADO DEL MENÚ
+ */
+.menu-configuracion-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--espacio-4);
+    background: linear-gradient(135deg, var(--color-primario), var(--color-primario-claro));
+    color: var(--color-blanco);
+}
+
+.menu-configuracion-header h3 {
+    margin: 0;
+    font-size: 1.4rem;
+}
+
+.menu-configuracion-cerrar {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: var(--color-blanco);
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transicion-rapida);
+}
+
+.menu-configuracion-cerrar:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: rotate(90deg);
+}
+
+/* 
+ * CUERPO DEL MENÚ
+ */
+.menu-configuracion-body {
+    padding: var(--espacio-4);
+    flex: 1;
+}
+
+.menu-configuracion-descripcion {
+    color: var(--color-texto-claro);
+    font-size: 0.95rem;
+    margin-bottom: var(--espacio-4);
+    line-height: 1.6;
+}
+
+/* 
+ * OPCIONES DEL MENÚ
+ */
+.menu-configuracion-opciones {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacio-2);
+    margin-bottom: var(--espacio-4);
+}
+
+.menu-opcion {
+    display: flex;
+    align-items: center;
+    gap: var(--espacio-2);
+    padding: var(--espacio-3);
+    background: var(--color-fondo);
+    border: 2px solid var(--color-borde);
+    border-radius: var(--radio-medio);
+    cursor: pointer;
+    transition: var(--transicion-normal);
+    text-align: left;
+}
+
+.menu-opcion:hover {
+    transform: translateX(-5px);
+    box-shadow: var(--sombra-media);
+}
+
+.menu-opcion-icono {
+    font-size: 2rem;
+    flex-shrink: 0;
+}
+
+.menu-opcion-texto {
+    flex: 1;
+}
+
+.menu-opcion-texto strong {
+    display: block;
+    color: var(--color-texto);
+    font-size: 1rem;
+    margin-bottom: var(--espacio-1);
+}
+
+.menu-opcion-texto small {
+    color: var(--color-texto-claro);
+    font-size: 0.85rem;
+}
+
+/* Estilo específico para botón de información */
+.menu-opcion-info {
+    border-color: var(--color-info);
+}
+
+.menu-opcion-info:hover {
+    background: rgba(41, 128, 185, 0.1);
+    border-color: var(--color-info);
+}
+
+/* Estilo específico para botón de limpiar */
+.menu-opcion-limpiar {
+    border-color: var(--color-error);
+}
+
+.menu-opcion-limpiar:hover {
+    background: rgba(192, 57, 43, 0.1);
+    border-color: var(--color-error);
+}
+
+/* 
+ * INFORMACIÓN ADICIONAL
+ */
+.menu-configuracion-info {
+    background: rgba(22, 160, 133, 0.1);
+    padding: var(--espacio-3);
+    border-radius: var(--radio-medio);
+    border-left: 4px solid var(--color-primario);
+}
+
+.menu-configuracion-info h4 {
+    color: var(--color-primario);
+    font-size: 1rem;
+    margin-bottom: var(--espacio-2);
+}
+
+.menu-configuracion-info ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.menu-configuracion-info li {
+    padding: var(--espacio-1) 0;
+    color: var(--color-texto);
+    font-size: 0.9rem;
+}
+
+/* 
+ * MENSAJE DE BIENVENIDA
+ * Aparece cuando hay cookies guardadas
+ */
+.mensaje-bienvenida {
+    background: linear-gradient(135deg, rgba(22, 160, 133, 0.95), rgba(26, 188, 156, 0.95));
+    color: var(--color-blanco);
+    padding: var(--espacio-3);
+    margin: 0;
+    box-shadow: var(--sombra-media);
+    animation: deslizar-abajo 0.5s ease;
+}
+
+.bienvenida-contenido {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: var(--espacio-2);
+}
+
+.bienvenida-icono {
+    font-size: 2rem;
+    flex-shrink: 0;
+}
+
+.bienvenida-texto {
+    flex: 1;
+}
+
+.bienvenida-texto strong {
+    display: block;
+    font-size: 1.1rem;
+    margin-bottom: var(--espacio-1);
+}
+
+.bienvenida-texto p {
+    margin: 0;
+    opacity: 0.95;
+    font-size: 0.95rem;
+}
+
+.bienvenida-cerrar {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: var(--color-blanco);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transicion-rapida);
+    flex-shrink: 0;
+}
+
+.bienvenida-cerrar:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* Animación de desaparición */
+@keyframes desaparecer {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+}
+
+/* 
+ * MENSAJE DE ÉXITO
+ * Aparece cuando se limpian los datos
+ */
+.mensaje-exito {
+    position: fixed;
+    top: var(--espacio-4);
+    right: var(--espacio-4);
+    z-index: 1000;
+    animation: deslizar-derecha 0.3s ease;
+}
+
+.mensaje-exito-contenido {
+    display: flex;
+    align-items: center;
+    gap: var(--espacio-2);
+    padding: var(--espacio-3) var(--espacio-4);
+    background: var(--color-exito);
+    color: var(--color-blanco);
+    border-radius: var(--radio-medio);
+    box-shadow: var(--sombra-fuerte);
+    font-weight: 500;
+}
+
+.mensaje-exito-icono {
+    font-size: 1.5rem;
+    background: rgba(255, 255, 255, 0.2);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@keyframes deslizar-derecha {
+    from {
+        opacity: 0;
+        transform: translateX(100px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* 
+ * RESPONSIVE PARA MENÚ DE CONFIGURACIÓN
+ */
+@media (max-width: 480px) {
+    .menu-configuracion {
+        max-width: 100%;
+        right: -100%;
+    }
+    
+    .boton-configuracion {
+        width: 50px;
+        height: 50px;
+        bottom: var(--espacio-3);
+        right: var(--espacio-3);
+    }
+    
+    .config-icono {
+        font-size: 1.5rem;
+    }
+    
+    .mensaje-bienvenida {
+        padding: var(--espacio-2);
+    }
+    
+    .bienvenida-contenido {
+        flex-wrap: wrap;
+    }
+    
+    .bienvenida-icono {
+        font-size: 1.5rem;
+    }
+    
+    .bienvenida-texto strong {
+        font-size: 1rem;
+    }
+    
+    .bienvenida-texto p {
+        font-size: 0.85rem;
+    }
+    
+    .mensaje-exito {
+        top: var(--espacio-2);
+        right: var(--espacio-2);
+        left: var(--espacio-2);
+    }
+}
+/* ============================================================================
+   ESTILOS PARA BANNER DE CONSENTIMIENTO DE COOKIES (RGPD/GDPR)
+   ============================================================================ */
+
+/**
+ * BANNER DE CONSENTIMIENTO
+ * Banner fijo en la parte inferior que solicita consentimiento
+ */
+.cookie-consent-banner {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(135deg, #2c3e50, #34495e);
+    color: var(--color-blanco);
+    padding: var(--espacio-4);
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.3);
+    z-index: 10000;
+    transform: translateY(100%);
+    transition: transform 0.4s ease;
+}
+
+.cookie-consent-banner.visible {
+    transform: translateY(0);
+}
+
+.cookie-consent-contenido {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espacio-4);
+}
+
+/**
+ * TEXTO DEL BANNER
+ */
+.cookie-consent-texto {
+    flex: 1;
+}
+
+.cookie-consent-texto h4 {
+    margin: 0 0 var(--espacio-2) 0;
+    font-size: 1.2rem;
+    color: var(--color-blanco);
+}
+
+.cookie-consent-texto p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    opacity: 0.95;
+}
+
+.cookie-info-link {
+    color: var(--color-primario-claro);
+    text-decoration: underline;
+    cursor: pointer;
+    transition: var(--transicion-rapida);
+}
+
+.cookie-info-link:hover {
+    color: var(--color-primario);
+}
+
+/**
+ * BOTONES DEL BANNER
+ */
+.cookie-consent-botones {
+    display: flex;
+    gap: var(--espacio-2);
+    flex-shrink: 0;
+}
+
+.cookie-btn {
+    padding: var(--espacio-2) var(--espacio-4);
+    border: none;
+    border-radius: var(--radio-pequeno);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transicion-normal);
+    white-space: nowrap;
+}
+
+.cookie-btn-aceptar {
+    background: linear-gradient(135deg, var(--color-primario), var(--color-primario-claro));
+    color: var(--color-blanco);
+}
+
+.cookie-btn-aceptar:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--sombra-media);
+}
+
+.cookie-btn-rechazar {
+    background: transparent;
+    color: var(--color-blanco);
+    border: 2px solid var(--color-blanco);
+}
+
+.cookie-btn-rechazar:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/**
+ * MENSAJE DE CONSENTIMIENTO
+ * Aparece después de aceptar/rechazar cookies
+ */
+.mensaje-consentimiento {
+    position: fixed;
+    top: var(--espacio-4);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10001;
+    animation: deslizar-abajo 0.4s ease;
+    max-width: 600px;
+    width: 90%;
+}
+
+.mensaje-consentimiento-contenido {
+    display: flex;
+    align-items: center;
+    gap: var(--espacio-2);
+    padding: var(--espacio-3) var(--espacio-4);
+    border-radius: var(--radio-medio);
+    box-shadow: var(--sombra-fuerte);
+    color: var(--color-blanco);
+    font-weight: 500;
+}
+
+.mensaje-exito {
+    background: linear-gradient(135deg, var(--color-exito), #27ae60);
+}
+
+.mensaje-info {
+    background: linear-gradient(135deg, var(--color-info), #2980b9);
+}
+
+.mensaje-consentimiento-icono {
+    font-size: 1.5rem;
+    background: rgba(255, 255, 255, 0.2);
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.mensaje-consentimiento-cerrar {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: var(--color-blanco);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transicion-rapida);
+    flex-shrink: 0;
+}
+
+.mensaje-consentimiento-cerrar:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/**
+ * OPCIÓN EN EL MENÚ DE CONFIGURACIÓN
+ */
+.menu-opcion-consentimiento {
+    border-color: var(--color-secundario);
+}
+
+.menu-opcion-consentimiento:hover {
+    background: rgba(230, 126, 34, 0.1);
+    border-color: var(--color-secundario);
+}
+
+/**
+ * RESPONSIVE PARA BANNER DE COOKIES
+ */
+@media (max-width: 768px) {
+    .cookie-consent-contenido {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .cookie-consent-botones {
+        width: 100%;
+    }
+    
+    .cookie-btn {
+        flex: 1;
+    }
+}
+
+@media (max-width: 480px) {
+    .cookie-consent-banner {
+        padding: var(--espacio-3);
+    }
+    
+    .cookie-consent-texto h4 {
+        font-size: 1rem;
+    }
+    
+    .cookie-consent-texto p {
+        font-size: 0.85rem;
+    }
+    
+    .cookie-consent-botones {
+        flex-direction: column;
+    }
+    
+    .cookie-btn {
+        width: 100%;
+    }
+    
+    .mensaje-consentimiento {
+        width: 95%;
+        top: var(--espacio-2);
+    }
+    
+    .mensaje-consentimiento-contenido {
+        padding: var(--espacio-2) var(--espacio-3);
+        font-size: 0.9rem;
+    }
+}

@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<!-- 
+    DECLARACIÓN DEL TIPO DE DOCUMENTO
+    Indica que este es un documento HTML5
+-->
+<html lang="es">
+<!-- 
+    ELEMENTO RAIZ DEL DOCUMENTO
+    - lang="es": Define el idioma del contenido como español
+    - Ayuda a motores de búsqueda y lectores de pantalla
+-->
+
+<head>
+    <!-- 
+        SECCIÓN HEAD - METADATOS DEL DOCUMENTO
+        Contiene información que no se muestra directamente al usuario
+        pero es esencial para el funcionamiento de la página
+    -->
+    
+    <!-- 
+        METADATO DE CODIFICACIÓN DE CARACTERES
+        - charset="UTF-8": Permite mostrar correctamente caracteres especiales y acentos
+        - Esencial para idiomas como el español
+    -->
+    <meta charset="UTF-8">
+    
+    <!-- 
+        METADATO DE VIEWPORT - RESPONSIVE DESIGN
+        - Asegura que la página se vea bien en dispositivos móviles
+        - width=device-width: Usa el ancho del dispositivo
+        - initial-scale=1.0: Sin zoom inicial
+    -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- 
+        TÍTULO DE LA PÁGINA
+        - Aparece en la pestaña del navegador
+        - Importante para SEO y experiencia de usuario
+    -->
+    <title>Evaluación de Sostenibilidad Personal</title>
+    
+    <!-- 
+        ENLACE A HOJA DE ESTILOS CSS
+        - rel="stylesheet": Define la relación como hoja de estilos
+        - href="styles.css": Ruta al archivo CSS
+        - Separa la presentación del contenido
+    -->
+    <link rel="stylesheet" href="styles.css">
+    
+<!-- 
+    ENLACE A ARCHIVO JAVASCRIPT
+    - src="validacion.js": Ruta al archivo JavaScript
+    - defer: Ejecuta el script después de que el HTML esté completamente cargado
+    - Mejora el rendimiento de carga
+-->
+<script src="validacion.js" defer></script>
+
+<!-- 
+    ENLACE A ARCHIVO JAVASCRIPT DE CONSENTIMIENTO DE COOKIES
+    - src="consentimiento-cookies.js": Sistema de banner para aceptar/rechazar cookies
+    - defer: Ejecuta después de que el HTML esté cargado
+    - Debe ir ANTES de gestion-datos.js para verificar consentimiento
+    - CUMPLE CON RGPD/GDPR
+-->
+<script src="consentimiento-cookies.js" defer></script>
+
+<!-- 
+    ENLACE A ARCHIVO JAVASCRIPT DE GESTIÓN DE DATOS
+    - src="gestion-datos.js": Maneja cookies, localStorage y sessionStorage
+    - defer: Ejecuta después de que el HTML esté cargado
+    - Debe ir DESPUÉS de consentimiento-cookies.js para respetar la decisión del usuario
+-->
+<script src="gestion-datos.js" defer></script>
+</head>
+
+<body>
+    <!-- 
+        SECCIÓN BODY - CONTENIDO VISIBLE
+        Todo lo que está aquí se muestra al usuario en el navegador
+    -->
+    
+    <!-- 
+        CONTENEDOR PRINCIPAL
+        - Envuelve todo el contenido de la página
+        - Proporciona estructura para el diseño
+    -->
+    <div class="container">
+        
+        <!-- 
+            CABECERA DEL FORMULARIO
+            - Etiqueta semántica para el encabezado
+            - Contiene el título y descripción principal
+        -->
+        <header class="header">
+            <!-- Título principal del formulario -->
+            <h1>Evaluación de Sostenibilidad Personal</h1>
+            
+            <!-- 
+                DESCRIPCIÓN O SUBTÍTULO
+                - Proporciona instrucciones al usuario
+                - <span class="requerido">*</span>: Destaca campos obligatorios
+            -->
+            <p class="subtitle">Complete todos los campos obligatorios (<span class="requerido">*</span>) para evaluar su nivel de sostenibilidad</p>
+        </header>
+
+        <!-- 
+            CONTENIDO PRINCIPAL
+            - Etiqueta semántica para el contenido principal
+            - Mejora accesibilidad y SEO
+        -->
+        <main class="main-content">
+            <!-- 
+                FORMULARIO PRINCIPAL
+                - action="procesar.php": Donde se envían los datos
+                - method="post": Método seguro para enviar datos
+                - id="miformulario": Identificador único para JavaScript
+                - novalidate: Desactiva validación HTML5 nativa (usamos JavaScript)
+            -->
+            <form action="procesar.php" method="post" id="miformulario" novalidate>
+                
+                <!-- 
+                    GRUPO 1: DATOS PERSONALES
+                    - div.form-group: Contenedor para agrupar label + input + ayuda
+                -->
+                <div class="form-section">
+                    <h2 class="section-title">Datos Personales</h2>
+                    
+                    <!-- CAMPO NOMBRE -->
+                    <div class="form-group">
+                        <!-- 
+                            ETIQUETA DEL CAMPO NOMBRE
+                            - for="nombre": Asocia el label con el input mediante id
+                            - Mejora accesibilidad (clic en label enfoca el input)
+                        -->
+                        <label for="nombre" class="form-label">
+                            Nombre completo <span class="requerido">*</span>
+                        </label>
+                        
+                        <!-- 
+                            INPUT DE TEXTO PARA NOMBRE
+                            - type="text": Tipo de entrada de texto
+                            - name="nombre": Nombre para procesamiento en servidor
+                            - id="nombre": Identificador único para JavaScript y labels
+                            - class="form-input": Clase para estilos CSS
+                            - maxlength="30": Máximo de caracteres permitidos
+                            - pattern="[A-Za-záéíóúÁÉÍÓÚñÑ\s]{2,30}": Expresión regular para validación
+                            - title="...": Mensaje que aparece al pasar el mouse
+                            - required: Campo obligatorio
+                            - placeholder="...": Texto de ejemplo dentro del input
+                        -->
+                        <input type="text" 
+                               name="nombre" 
+                               id="nombre"
+                               class="form-input"
+                               maxlength="30" 
+                               pattern="[A-Za-záéíóúÁÉÍÓÚñÑ\s]{2,30}"
+                               title="Introduce entre 2 y 30 letras (se permiten acentos y espacios)"
+                               required
+                               placeholder="Ej: María González">
+                        
+                        <!-- 
+                            TEXTO DE AYUDA
+                            - Proporciona información adicional al usuario
+                            - Explica las reglas de validación
+                        -->
+                        <small class="form-help">Entre 2 y 30 letras (se permiten acentos y espacios)</small>
+                    </div>
+
+                    <!-- CAMPO EDAD -->
+                    <div class="form-group">
+                        <label for="edad" class="form-label">
+                            Edad <span class="requerido">*</span>
+                        </label>
+                        
+                        <!-- 
+                            INPUT NUMÉRICO PARA EDAD
+                            - type="number": Muestra teclado numérico en móviles
+                            - min="18": Valor mínimo permitido
+                            - max="100": Valor máximo permitido
+                            - step="1": Incrementos de 1 en 1 (por defecto)
+                        -->
+                        <input type="number" 
+                               name="edad" 
+                               id="edad"
+                               class="form-input"
+                               min="18" 
+                               max="100" 
+                               title="Edad entre 18 y 100 años"
+                               required
+                               placeholder="Ej: 25">
+                        
+                        <small class="form-help">Entre 18 y 100 años</small>
+                    </div>
+                </div>
+
+                <!-- 
+                    GRUPO 2: CONSUMO DE ENERGÍA
+                -->
+                <div class="form-section">
+                    <h2 class="section-title">Consumo de Energía</h2>
+                    
+                    <!-- CAMPO TIPO DE VIVIENDA -->
+                    <div class="form-group">
+                        <label for="vivienda" class="form-label">
+                            Tipo de vivienda <span class="requerido">*</span>
+                        </label>
+                        
+                        <!-- 
+                            SELECT PARA TIPO DE VIVIENDA
+                            - name="vivienda": Nombre para procesamiento en servidor
+                            - id="vivienda": Identificador único para JavaScript y labels
+                            - class="form-input": Clase para estilos CSS
+                            - required: Campo obligatorio
+                        -->
+                        <select name="vivienda" id="vivienda" class="form-input" required>
+                            <option value="">Seleccione una opción</option>
+                            <option value="apartamento">Apartamento</option>
+                            <option value="casa">Casa unifamiliar</option>
+                            <option value="adoquinado">Casa adosada</option>
+                            <option value="piso">Piso</option>
+                        </select>
+                        
+                        <small class="form-help">Seleccione el tipo de vivienda donde reside</small>
+                    </div>
+
+                    <!-- CAMPO CONSUMO ELÉCTRICO -->
+                    <div class="form-group">
+                        <label for="consumo_electrico" class="form-label">
+                            Consumo eléctrico mensual (kWh) <span class="requerido">*</span>
+                        </label>
+                        
+                        <!-- 
+                            INPUT NUMÉRICO PARA CONSUMO ELÉCTRICO
+                            - type="number": Muestra teclado numérico en móviles
+                            - min="50": Valor mínimo permitido
+                            - max="2000": Valor máximo permitido
+                            - step="10": Incrementos de 10 en 10
+                        -->
+                        <input type="number" 
+                               name="consumo_electrico" 
+                               id="consumo_electrico"
+                               class="form-input"
+                               min="50" 
+                               max="2000" 
+                               step="10"
+                               title="Consumo entre 50 y 2000 kWh"
+                               required
+                               placeholder="Ej: 250">
+                        
+                        <small class="form-help">Consumo mensual entre 50 y 2000 kWh</small>
+                    </div>
+
+                    <!-- CAMPO ENERGÍA RENOVABLE -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            ¿Utiliza energía renovable? <span class="requerido">*</span>
+                        </label>
+                        
+                        <div class="radio-group">
+                            <!-- 
+                                INPUT TIPO RADIO PARA ENERGÍA RENOVABLE
+                                - name="energia_renovable": Mismo nombre para agrupar opciones
+                                - id="renovable_si": Identificador único para label
+                                - value="si": Valor enviado al servidor
+                                - required: Al menos una opción debe estar seleccionada
+                            -->
+                            <div class="radio-option">
+                                <input type="radio" name="energia_renovable" id="renovable_si" value="si" required>
+                                <label for="renovable_si">Sí</label>
+                            </div>
+                            
+                            <div class="radio-option">
+                                <input type="radio" name="energia_renovable" id="renovable_no" value="no" required>
+                                <label for="renovable_no">No</label>
+                            </div>
+                            
+                            <div class="radio-option">
+                                <input type="radio" name="energia_renovable" id="renovable_parcial" value="parcial" required>
+                                <label for="renovable_parcial">Parcialmente</label>
+                            </div>
+                        </div>
+                        
+                        <small class="form-help">Indique si utiliza energía renovable en su hogar</small>
+                    </div>
+                </div>
+
+                <!-- 
+                    GRUPO 3: TRANSPORTE
+                -->
+                <div class="form-section">
+                    <h2 class="section-title">Transporte</h2>
+                    
+                    <!-- CAMPO TRANSPORTE PRINCIPAL -->
+                    <div class="form-group">
+                        <label for="transporte" class="form-label">
+                            Medio de transporte principal <span class="requerido">*</span>
+                        </label>
+                        
+                        <!-- 
+                            SELECT PARA TRANSPORTE PRINCIPAL
+                            - name="transporte": Nombre para procesamiento en servidor
+                            - id="transporte": Identificador único para JavaScript y labels
+                            - class="form-input": Clase para estilos CSS
+                            - required: Campo obligatorio
+                        -->
+                        <select name="transporte" id="transporte" class="form-input" required>
+                            <option value="">Seleccione una opción</option>
+                            <option value="caminar">A pie</option>
+                            <option value="bicicleta">Bicicleta</option>
+                            <option value="transporte_publico">Transporte público</option>
+                            <option value="coche_propio">Coche propio</option>
+                            <option value="coche_compartido">Coche compartido</option>
+                            <option value="moto">Moto</option>
+                            <option value="otro">Otro</option>
+                        </select>
+                        
+                        <small class="form-help">Seleccione su medio de transporte más habitual</small>
+                    </div>
+
+                    <!-- CAMPO KILOMETRAJE SEMANAL -->
+                    <div class="form-group">
+                        <label for="kilometraje" class="form-label">
+                            Kilómetros semanales <span class="requerido">*</span>
+                        </label>
+                        
+                        <!-- 
+                            INPUT NUMÉRICO PARA KILOMETRAJE
+                            - type="number": Muestra teclado numérico en móviles
+                            - min="0": Valor mínimo permitido
+                            - max="1000": Valor máximo permitido
+                            - step="5": Incrementos de 5 en 5
+                        -->
+                        <input type="number" 
+                               name="kilometraje" 
+                               id="kilometraje"
+                               class="form-input"
+                               min="0" 
+                               max="1000" 
+                               step="5"
+                               title="Kilómetros entre 0 y 1000"
+                               required
+                               placeholder="Ej: 50">
+                        
+                        <small class="form-help">Kilómetros que recorre semanalmente</small>
+                    </div>
+                </div>
+
+                <!-- 
+                    GRUPO 4: GESTIÓN DE RESIDUOS
+                -->
+                <div class="form-section">
+                    <h2 class="section-title">Gestión de Residuos</h2>
+                    
+                    <!-- CAMPO RECICLAJE -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            ¿Practica el reciclaje? <span class="requerido">*</span>
+                        </label>
+                        
+                        <div class="checkbox-group">
+                            <!-- 
+                                INPUT TIPO CHECKBOX PARA RECICLAJE
+                                - name="reciclaje[]": Corchetes para enviar array de valores
+                                - id="reciclaje_papel": Identificador único para label
+                                - value="papel": Valor enviado al servidor
+                            -->
+                            <div class="checkbox-option">
+                                <input type="checkbox" name="reciclaje[]" id="reciclaje_papel" value="papel">
+                                <label for="reciclaje_papel">Papel y cartón</label>
+                            </div>
+                            
+                            <div class="checkbox-option">
+                                <input type="checkbox" name="reciclaje[]" id="reciclaje_plastico" value="plastico">
+                                <label for="reciclaje_plastico">Plástico</label>
+                            </div>
+                            
+                            <div class="checkbox-option">
+                                <input type="checkbox" name="reciclaje[]" id="reciclaje_vidrio" value="vidrio">
+                                <label for="reciclaje_vidrio">Vidrio</label>
+                            </div>
+                            
+                            <div class="checkbox-option">
+                                <input type="checkbox" name="reciclaje[]" id="reciclaje_organico" value="organico">
+                                <label for="reciclaje_organico">Residuos orgánicos</label>
+                            </div>
+                            
+                            <div class="checkbox-option">
+                                <input type="checkbox" name="reciclaje[]" id="reciclaje_ninguno" value="ninguno">
+                                <label for="reciclaje_ninguno">No reciclo</label>
+                            </div>
+                        </div>
+                        
+                        <small class="form-help">Seleccione todos los tipos de residuos que recicla</small>
+                    </div>
+
+                    <!-- CAMPO COMPOSTAJE -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            ¿Realiza compostaje? <span class="requerido">*</span>
+                        </label>
+                        
+                        <div class="radio-group">
+                            <!-- 
+                                INPUT TIPO RADIO PARA COMPOSTAJE
+                                - name="compostaje": Mismo nombre para agrupar opciones
+                                - id="compostaje_si": Identificador único para label
+                                - value="si": Valor enviado al servidor
+                                - required: Al menos una opción debe estar seleccionada
+                            -->
+                            <div class="radio-option">
+                                <input type="radio" name="compostaje" id="compostaje_si" value="si" required>
+                                <label for="compostaje_si">Sí</label>
+                            </div>
+                            
+                            <div class="radio-option">
+                                <input type="radio" name="compostaje" id="compostaje_no" value="no" required>
+                                <label for="compostaje_no">No</label>
+                            </div>
+                        </div>
+                        
+                        <small class="form-help">Indique si realiza compostaje de residuos orgánicos</small>
+                    </div>
+                </div>
+
+                <!-- 
+                    GRUPO 5: CONSUMO DE AGUA
+                -->
+                <div class="form-section">
+                    <h2 class="section-title">Consumo de Agua</h2>
+                    
+                    <!-- CAMPO CONSUMO DE AGUA -->
+                    <div class="form-group">
+                        <label for="consumo_agua" class="form-label">
+                            Consumo de agua mensual (litros) <span class="requerido">*</span>
+                        </label>
+                        
+                        <!-- 
+                            INPUT NUMÉRICO PARA CONSUMO DE AGUA
+                            - type="number": Muestra teclado numérico en móviles
+                            - min="1000": Valor mínimo permitido
+                            - max="50000": Valor máximo permitido
+                            - step="100": Incrementos de 100 en 100
+                        -->
+                        <input type="number" 
+                               name="consumo_agua" 
+                               id="consumo_agua"
+                               class="form-input"
+                               min="1000" 
+                               max="50000" 
+                               step="100"
+                               title="Consumo entre 1000 y 50000 litros"
+                               required
+                               placeholder="Ej: 10000">
+                        
+                        <small class="form-help">Consumo mensual entre 1000 y 50000 litros</small>
+                    </div>
+
+                    <!-- CAMPO HÁBITOS DE AHORRO -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            ¿Practica hábitos de ahorro de agua? <span class="requerido">*</span>
+                        </label>
+                        
+                        <div class="checkbox-group">
+                            <!-- 
+                                INPUT TIPO CHECKBOX PARA HÁBITOS DE AHORRO
+                                - name="ahorro_agua[]": Corchetes para enviar array de valores
+                                - id="ahorro_ducha": Identificador único para label
+                                - value="ducha": Valor enviado al servidor
+                            -->
+                            <div class="checkbox-option">
+                                <input type="checkbox" name="ahorro_agua[]" id="ahorro_ducha" value="ducha">
+                                <label for="ahorro_ducha">Duchas cortas (menos de 5 minutos)</label>
+                            </div>
+                            
+                            <div class="checkbox-option">
+                                <input type="checkbox" name="ahorro_agua[]" id="ahorro_grifo" value="grifo">
+                                <label for="ahorro_grifo">Cerrar el grifo al cepillarse</label>
+                            </div>
+                            
+                            <div class="checkbox-option">
+                                <input type="checkbox" name="ahorro_agua[]" id="ahorro_cisterna" value="cisterna">
+                                <label for="ahorro_cisterna">Uso de cisterna de doble descarga</label>
+                            </div>
+                            
+                            <div class="checkbox-option">
+                                <input type="checkbox" name="ahorro_agua[]" id="ahorro_lavadora" value="lavadora">
+                                <label for="ahorro_lavadora">Lavadora llena siempre</label>
+                            </div>
+                            
+                            <div class="checkbox-option">
+                                <input type="checkbox" name="ahorro_agua[]" id="ahorro_riego" value="riego">
+                                <label for="ahorro_riego">Riego de plantas en horas de menos calor</label>
+                            </div>
+                        </div>
+                        
+                        <small class="form-help">Seleccione todos los hábitos que practica</small>
+                    </div>
+                </div>
+
+                <!-- 
+                    GRUPO 6: HÁBITOS DE CONSUMO
+                -->
+                <div class="form-section">
+                    <h2 class="section-title">Hábitos de Consumo</h2>
+                    
+                    <!-- CAMPO DIETA -->
+                    <div class="form-group">
+                        <label for="dieta" class="form-label">
+                            Tipo de dieta <span class="requerido">*</span>
+                        </label>
+                        
+                        <!-- 
+                            SELECT PARA TIPO DE DIETA
+                            - name="dieta": Nombre para procesamiento en servidor
+                            - id="dieta": Identificador único para JavaScript y labels
+                            - class="form-input": Clase para estilos CSS
+                            - required: Campo obligatorio
+                        -->
+                        <select name="dieta" id="dieta" class="form-input" required>
+                            <option value="">Seleccione una opción</option>
+                            <option value="omnivoro">Omnívoro</option>
+                            <option value="vegetariano">Vegetariano</option>
+                            <option value="vegano">Vegano</option>
+                            <option value="pescetariano">Pescetariano</option>
+                            <option value="flexitariano">Flexitariano</option>
+                        </select>
+                        
+                        <small class="form-help">Seleccione el tipo de dieta que sigue</small>
+                    </div>
+
+                    <!-- CAMPO CONSUMO LOCAL -->
+                    <div class="form-group">
+                        <label for="consumo_local" class="form-label">
+                            Porcentaje de productos de consumo local (%) <span class="requerido">*</span>
+                        </label>
+                        
+                        <!-- 
+                            INPUT NUMÉRICO PARA CONSUMO LOCAL
+                            - type="number": Muestra teclado numérico en móviles
+                            - min="0": Valor mínimo permitido
+                            - max="100": Valor máximo permitido
+                            - step="5": Incrementos de 5 en 5
+                        -->
+                        <input type="number" 
+                               name="consumo_local" 
+                               id="consumo_local"
+                               class="form-input"
+                               min="0" 
+                               max="100" 
+                               step="5"
+                               title="Porcentaje entre 0 y 100"
+                               required
+                               placeholder="Ej: 50">
+                        
+                        <small class="form-help">Porcentaje de productos de origen local que consume</small>
+                    </div>
+
+                    <!-- CAMPO COMPRAS SOSTENIBLES -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            ¿Practica compras sostenibles? <span class="requerido">*</span>
+                        </label>
+                        
+                        <div class="checkbox-group">
+                            <!-- 
+                                INPUT TIPO CHECKBOX PARA COMPRAS SOSTENIBLES
+                                - name="compras_sostenibles[]": Corchetes para enviar array de valores
+                                - id="compras_bolsas": Identificador único para label
+                                - value="bolsas": Valor enviado al servidor
+                            -->
+                            <div class="checkbox-option">
+                                <input type="checkbox" name="compras_sostenibles[]" id="compras_bolsas" value="bolsas">
+                                <label for="compras_bolsas">Uso de bolsas reutilizables</label>
+                            </div>
+                            
+                            <div class="checkbox-option">
+                                <input type="checkbox" name="compras_sostenibles[]" id="compras_envase" value="envase">
+                                <label for="compras_envase">Productos con envase mínimo</label>
+                            </div>
+                            
+                            <div class="checkbox-option">
+                                <input type="checkbox" name="compras_sostenibles[]" id="compras_segunda" value="segunda">
+                                <label for="compras_segunda">Compra de productos de segunda mano</label>
+                            </div>
+                            
+                            <div class="checkbox-option">
+                                <input type="checkbox" name="compras_sostenibles[]" id="compras_temporada" value="temporada">
+                                <label for="compras_temporada">Productos de temporada</label>
+                            </div>
+                            
+                            <div class="checkbox-option">
+                                <input type="checkbox" name="compras_sostenibles[]" id="compras_bajo" value="bajo">
+                                <label for="compras_bajo">Consumo bajo y consciente</label>
+                            </div>
+                        </div>
+                        
+                        <small class="form-help">Seleccione todas las prácticas sostenibles que realiza</small>
+                    </div>
+                </div>
+
+                <!-- 
+                    CONTENEDOR DE MENSAJES DE ERROR
+                    - id="mensajeError": Identificador para JavaScript
+                    - class="error-container": Estilos CSS para mensajes de error
+                    - aria-live="polite": Atributo de accesibilidad para lectores de pantalla
+                    - Los lectores anunciarán cambios en este contenedor
+                -->
+                <div id="mensajeError" class="error-container" aria-live="polite"></div>
+
+                <!-- CONTENEDOR DE BOTONES -->
+                <div class="form-buttons">
+                    <!-- 
+                        BOTÓN ENVIAR - ACCIÓN PRINCIPAL
+                        - type="submit": Envía el formulario cuando se hace clic
+                        - id="enviar": Identificador para JavaScript
+                        - class="btn btn-primary": Estilos para botón principal
+                    -->
+                    <button type="submit" id="enviar" class="btn btn-primary">
+                        <!-- Icono de hoja para indicar acción ecológica -->
+                        <span class="btn-icon">🌿</span>
+                        Evaluar Sostenibilidad
+                    </button>
+                    
+                    <!-- 
+                        BOTÓN LIMPIAR - ACCIÓN SECUNDARIA
+                        - type="reset": Restablece todos los campos del formulario
+                        - id="borrar": Identificador para JavaScript
+                        - class="btn btn-secondary": Estilos para botón secundario
+                    -->
+                    <button type="reset" id="borrar" class="btn btn-secondary">
+                        <!-- Icono de recarga para indicar acción de limpieza -->
+                        <span class="btn-icon">↺</span>
+                        Limpiar Campos
+                    </button>
+                </div>
+            </form>
+            <!-- FIN DEL FORMULARIO -->
+        </main>
+
+        <!-- 
+            PIE DE PÁGINA
+            - Información adicional al final del contenido
+            - Normalmente contiene copyright, información de contacto, etc.
+        -->
+        <footer class="footer">
+            <p>Evaluación de Sostenibilidad Personal - Calcula tu huella ecológica</p>
+        </footer>
+    </div>
+    <!-- FIN DEL CONTENEDOR PRINCIPAL -->
+</body>
+
+    <!-- ===================================================================
+         MENÚ DE CONFIGURACIÓN PARA GESTIÓN DE DATOS
+         =================================================================== -->
+
+    <!-- Botón flotante para abrir configuración -->
+    <button class="boton-configuracion" onclick="toggleMenuConfiguracion()" title="Configuración de datos">
+        <span class="config-icono">⚙️</span>
+    </button>
+
+    <!-- Panel de configuración (inicialmente oculto) -->
+    <div id="menu-configuracion" class="menu-configuracion">
+        <div class="menu-configuracion-contenido">
+            <!-- Encabezado del menú -->
+            <div class="menu-configuracion-header">
+                <h3>⚙️ Configuración de Datos</h3>
+                <button class="menu-configuracion-cerrar" onclick="toggleMenuConfiguracion()">✕</button>
+            </div>
+            
+            <!-- Cuerpo del menú -->
+            <div class="menu-configuracion-body">
+                <p class="menu-configuracion-descripcion">
+                    Tu navegador almacena datos del formulario para mejorar tu experiencia.
+                </p>
+                
+                <!-- Opciones del menú -->
+                <div class="menu-configuracion-opciones">
+                    <!-- Opción 1: Ver información -->
+                    <button class="menu-opcion menu-opcion-info" onclick="mostrarInfoDatos()">
+                        <span class="menu-opcion-icono">📊</span>
+                        <div class="menu-opcion-texto">
+                            <strong>Ver información</strong>
+                            <small>Muestra qué datos están guardados</small>
+                        </div>
+                    </button>
+                    
+                    <!-- Opción 2: Limpiar datos -->
+                    <button class="menu-opcion menu-opcion-limpiar" onclick="limpiarTodosLosDatos()">
+                        <span class="menu-opcion-icono">🗑️</span>
+                        <div class="menu-opcion-texto">
+                            <strong>Limpiar todos los datos</strong>
+                            <small>Elimina cookies, localStorage y sessionStorage</small>
+                        </div>
+                    </button>
+                </div>
+                
+                <!-- Información adicional -->
+                <div class="menu-configuracion-info">
+                    <h4>Tipos de almacenamiento:</h4>
+                    <ul>
+                        <li><strong>🍪 Cookies:</strong> Nombre y edad (7 días)</li>
+                        <li><strong>💾 LocalStorage:</strong> Datos estables (indefinido)</li>
+                        <li><strong>⏱️ SessionStorage:</strong> Datos temporales (sesión)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay de fondo oscuro -->
+    <div class="menu-configuracion-overlay" onclick="toggleMenuConfiguracion()"></div>
+
+<!-- FIN DEL CUERPO DEL DOCUMENTO -->
+</html>
+<!-- FIN DEL DOCUMENTO HTML -->
